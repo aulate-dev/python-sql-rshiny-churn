@@ -1,0 +1,257 @@
+# 📊 **Laboratorio Grupal #4 — EDA (Análisis Exploratorio de Datos)**
+
+### Universidad Técnica Nacional — ISW911 Minería de Datos
+
+### Dataset: *churn.csv* — Elaborado en Python, SQL Server y R Shiny
+
+---
+
+## 🧠 **Descripción General**
+
+Este laboratorio desarrolla un **Análisis Exploratorio de Datos (EDA)** completo utilizando un flujo combinado entre:
+
+1. **Python** → carga del dataset `churn.csv` hacia una tabla en **SQL Server**.
+2. **R (Shiny App)** → conexión al SQL Server, análisis exploratorio, visualizaciones, limpieza, normalización y exportación.
+
+La aplicación final permite explorar, depurar y entender el comportamiento del dataset **Churn**, incluyendo valores faltantes, correlaciones, outliers, distribuciones, relaciones entre variables y generación de reportes automáticos.
+
+---
+
+# 🎯 **Objetivos del Laboratorio**
+
+### **Objetivo principal**
+
+Realizar un análisis exploratorio completo del dataset *churn*, identificando la calidad de los datos, comportamientos clave y posibles predictores de la variable objetivo (*Churn*).
+
+### **Objetivos específicos**
+
+* Cargar y almacenar datos desde Python hacia SQL Server.
+* Conectar R a SQL Server y validar la conexión.
+* Explorar estructura, tipos y calidad de los datos.
+* Detectar y tratar valores faltantes.
+* Identificar y tratar outliers.
+* Realizar análisis univariado, bivariado y multivariado.
+* Generar visualizaciones relevantes del EDA.
+* Aplicar normalización o estandarización.
+* Exportar dataset limpio y dataset escalado.
+* Generar un reporte automático del EDA en HTML.
+
+---
+
+# 🧩 **Arquitectura del Proyecto**
+
+Se utilizó un enfoque **MVC + módulos Shiny** para mantener una aplicación escalable y organizada.
+
+### 📁 Modelo
+
+* `eda_model.R`
+* `db_connect.R`
+
+### 📁 Vista
+
+* `eda_views.R`
+
+### 📁 Controlador
+
+* `eda_controller.R`
+
+### 📁 Aplicación Shiny
+
+* `modules.R`
+* `ui.R`
+* `server.R`
+* `global.R`
+
+---
+
+# 🧰 **Tecnologías Utilizadas**
+
+| Tecnología       | Uso                             |
+| ---------------- | ------------------------------- |
+| **Python**       | Carga del dataset en SQL Server |
+| **SQL Server**   | Almacenamiento de datos         |
+| **R**            | Análisis exploratorio           |
+| **R Shiny**      | Interfaz interactiva            |
+| **ggplot2**      | Visualizaciones                 |
+| **DataExplorer** | Reporte automático              |
+| **skimr**        | Resúmenes estadísticos          |
+| **dplyr**        | Manipulación de datos           |
+| **odbc/DBI**     | Conexión con SQL Server         |
+
+---
+
+# 🏗️ **Flujo Completo del Laboratorio**
+
+---
+
+## 📌 **1. Python — Carga del dataset en SQL Server**
+
+Incluye:
+
+* Lectura de `churn.csv`
+* Creación automática de la tabla `churn`
+* Inserción de los registros en SQL Server
+
+![Carga de datos desde Python](insert_data.png)
+
+---
+
+## 📌 **2. Preparación del Entorno en R**
+
+* Carga de librerías: `tidyverse`, `DBI`, `odbc`, `ggplot2`, `skimr`, `DataExplorer`
+* Limpieza del entorno
+* Conexión a SQL Server mediante `db_connect.R`
+* Carga del dataset usando `SELECT * FROM churn`
+
+---
+
+## 📌 **3. Comprensión Inicial del Dataset**
+
+La aplicación permite visualizar:
+
+* Vista previa
+* Dimensiones (`dim()`)
+* Estructura (`str()`)
+* Resumen estadístico (`summary()`)
+* Diccionario de datos con nombre, tipo y dominio
+
+---
+
+## 📌 **4. Limpieza y Calidad de Datos**
+
+Incluye módulos para:
+
+* Conteo de NA por columna
+* Eliminación o imputación (media/mediana)
+* Detección de duplicados
+* Eliminación de registros duplicados
+* Identificación y winsorización de outliers
+* Resumen tabular de outliers por variable
+
+---
+
+## 📌 **5. Análisis Univariado**
+
+Incluye:
+
+* Histogramas de variables numéricas
+* Boxplots
+* Distribución de variables categóricas (frecuencias y proporciones)
+
+---
+
+## 📌 **6. Análisis Bivariado y Multivariado**
+
+Incluye:
+
+* Matriz de correlación
+* Heatmap
+* Scatterplots
+* Churn vs Variable numérica
+* Categórica vs categórica
+
+---
+
+## 📌 **7. Normalización / Estandarización**
+
+La aplicación permite aplicar:
+
+* **Min–Max Scaling**
+* **Z-Score**
+
+y actualizar el dataset reactivo.
+
+---
+
+## 📌 **8. Exportación**
+
+Incluye:
+
+* Exportación del dataset limpio:
+  `churn_clean_YYYY-MM-DD.csv`
+* Exportación del dataset escalado:
+  `churn_scaled_YYYY-MM-DD.csv`
+* Reporte automático HTML usando:
+  `DataExplorer::create_report()`
+
+---
+
+# 📁 **Scripts y Documentación Entregados (Requisito 8.2 del enunciado)**
+
+El proyecto incluye todos los archivos requeridos:
+
+### **Python**
+
+* `load_churn.py` — carga el CSV en SQL Server
+* `.env` — credenciales del servidor
+
+### **R (Shiny + MVC)**
+
+* `global.R`
+* `ui.R`
+* `server.R`
+* `modules.R` (todos los módulos del EDA)
+* `db_connect.R`
+* `eda_model.R`
+* `eda_views.R`
+* `eda_controller.R`
+
+### **Documentación**
+
+* Este **README**, cumpliendo la bitácora del proceso.
+* Conclusiones del EDA incluidas al final.
+* Reporte automático HTML generado desde la aplicación.
+
+---
+
+# 📈 **Resultados Clave del EDA**
+
+* Variables numéricas presentan outliers importantes que afectan la distribución; la winsorización mejora la estabilidad.
+* Las variables categóricas muestran categorías dominantes y algunas muy poco representadas.
+* Se detectaron valores faltantes en múltiples columnas, tratados mediante imputación o eliminación.
+* La matriz de correlación muestra relaciones moderadas únicamente en variables de consumo y cargos mensuales.
+* La variable objetivo **Churn** muestra diferencias claras según:
+
+  * tipo de contrato
+  * métodos de pago
+  * servicios de internet
+* Variables como `Contract`, `PaymentMethod`, `MonthlyCharges` e `InternetService` parecen ser fuertes predictores del abandono.
+
+---
+
+# 📌 **Conclusiones Finales**
+
+* El dataset requiere un proceso cuidadoso de limpieza: duplicados, NA y outliers.
+* La estandarización y normalización resultan útiles para futuros modelos predictivos.
+* Las variables categóricas relacionadas con servicios y facturación muestran una fuerte asociación con *Churn*.
+* El EDA permite obtener una comprensión clara del comportamiento del cliente y preparar un dataset confiable y estructurado para análisis posteriores.
+* La aplicación Shiny facilita el análisis visual y la depuración del dataset, centralizando todas las tareas del EDA en un solo lugar.
+
+---
+
+# ▶️ **Instrucciones para Ejecutar la Aplicación**
+
+### 1. Crear archivo `.env` en `/R`:
+
+```
+SQL_DRIVER=ODBC Driver 17 for SQL Server
+SQL_SERVER=localhost
+SQL_DATABASE=ChurnDB
+SQL_TRUSTED=Yes
+```
+
+### 2. Abrir RStudio y ejecutar:
+
+```r
+shiny::runApp()
+```
+
+---
+
+# 🧑‍💻 **Autores**
+
+**Estudiantes:**
+
+* Ana Ulate
+* Irella León
+
